@@ -1,5 +1,7 @@
 # More Create Burners With Ember Burner（余烬燃烧室）
 
+**[English](README_EN.md)**
+
 一款 **NeoForge 1.21.1** 模组，为 **Create 机械动力** 添加一个以 **Embers Re-Ignited** 余烬能量驱动的燃烧室：**余烬燃烧室（Ember Burner）**。
 
 它是 **More Burners** 的扩展附属模组，继承其燃烧室框架（`BaseBurnerBlock` / `BaseBurnerBlockEntity`），可作为 Create 的工作盆、锅炉等一切需要热源的机器供热，替代 Blaze Burner。
@@ -46,7 +48,21 @@
 
 ## 获取方式
 
-目前余烬燃烧室可在创造模式物品栏的 **More Burners** 标签页中找到（与 More Burners 的其他燃烧室放在一起）。合成配方（锻造/余烬相关）正在开发中，将在后续版本补充。
+### 合成配方
+
+在普通工作台（Crafting Table）中按以下图案合成：
+
+```
+晨曦石板    晨曦石板    晨曦石板    (c:plates/dawnstone ×3)
+铁锭    空烈焰燃烧室    铁锭        (c:ingots/iron ×2 + create:empty_blaze_burner)
+       机械核心                (embers:mechanical_core)
+```
+
+即：顶行 3 块晨曦石板，中间是空烈焰燃烧室，左右各 1 个铁锭，底部中央 1 个机械核心（`embers:mechanical_core`）。
+
+### 创造模式
+
+余烬燃烧室也可在创造模式物品栏的 **More Burners** 标签页中找到（与 More Burners 的其他燃烧室放在一起）。
 
 ## 从源码构建
 
