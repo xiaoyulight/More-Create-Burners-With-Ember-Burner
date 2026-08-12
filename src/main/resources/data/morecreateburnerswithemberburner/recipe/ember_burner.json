@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "result": {
+    "id": "morecreateburnerswithemberburner:ember_burner",
+    "count": 1
+  },
+  "pattern": [
+    "PPP",
+    "ICI",
+    " B "
+  ],
+  "key": {
+    "B": {
+      "item": "embers:mechanical_core"
+    },
+    "C": {
+      "item": "create:empty_blaze_burner"
+    },
+    "I": {
+      "tag": "c:ingots/iron"
+    },
+    "P": {
+      "tag": "c:plates/dawnstone"
+    }
+  }
+}

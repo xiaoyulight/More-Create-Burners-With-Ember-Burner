@@ -1,0 +1,16 @@
+{
+  "type": "pneumaticcraft:heat_properties",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "pneumaticcraft"
+    }
+  ],
+  "description": "pneumaticcraft.gui.jei.description.create_blaze_burner.kindled",
+  "block": "morecreateburnerswithemberburner:ember_burner",
+  "predicates": {
+    "blaze": "kindled"
+  },
+  "temperature": 1300,
+  "thermalResistance": 500
+}
