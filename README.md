@@ -1,25 +1,71 @@
+# More Create Burners With Ember Burner（余烬燃烧室）
 
-Installation information
-=======
+一款 **NeoForge 1.21.1** 模组，为 **Create 机械动力** 添加一个以 **Embers Re-Ignited** 余烬能量驱动的燃烧室：**余烬燃烧室（Ember Burner）**。
 
-This template repository can be directly cloned to get you started with a new
-mod. Simply create a new repository cloned from this one, by following the
-instructions provided by [GitHub](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template).
+它是 **More Burners** 的扩展附属模组，继承其燃烧室框架（`BaseBurnerBlock` / `BaseBurnerBlockEntity`），可作为 Create 的工作盆、锅炉等一切需要热源的机器供热，替代 Blaze Burner。
 
-Once you have your clone, simply open the repository in the IDE of your choice. The usual recommendation for an IDE is either IntelliJ IDEA or Eclipse.
+## 功能特性
 
-If at any point you are missing libraries in your IDE, or you've run into problems you can
-run `gradlew --refresh-dependencies` to refresh the local cache. `gradlew clean` to reset everything 
-{this does not affect your code} and then start the process again.
+- **余烬驱动**：燃烧室消耗余烬能量（Ember Energy）逐步升温，提供 Create 标准热量（微燃 → 燃烧 → 炽热），燃起后同样可以为锅炉提供满额热量；
+- **超大容量**：余烬容量 6000 点，每 tick 消耗 1 点余烬（无余烬时停止加热并逐渐冷却）；
+- **余烬互联**：水平相邻的多个余烬燃烧室会自动均衡余烬储量，保证阵列均匀供能；
+- **风箱联动**：与【大气风箱】（Atmospheric Bellows）配合可突破热量上限：
+  | 风箱位置 | 最高热量 | 加热/冷却速度 |
+  |---|---|---|
+  | 无风箱 | 300 | ×1 |
+  | 相邻（正对） | 400（可达到超级加热/炽热） | ×2 |
+  | 距离 1 格（隔方块朝向） | 340 | ×1 |
+- **任意面输入**：余烬能量可通过 Embers 的余烬接收器（Ember Receptor）从四个水平方向输入；
+- **信息显示**：支持 Create 工程眼镜（Goggles）查看每秒余烬消耗，支持 Embers 仪表（Dial）读取当前/最高热量；
+- **遮盖判定**：顶部被方块遮盖时停止冒出粒子火花（遮盖方块列表可随 More Burners 客户端配置调整）；
+- **双语言**：内置简体中文（余烬燃烧室）与英文（Ember Burner）语言文件。
 
-Mapping Names:
-============
-By default, the MDK is configured to use the official mapping names from Mojang for methods and fields 
-in the Minecraft codebase. These names are covered by a specific license. All modders should be aware of this
-license. For the latest license text, refer to the mapping file itself, or the reference copy here:
-https://github.com/NeoForged/NeoForm/blob/main/Mojang.md
+## 配置文件
 
-Additional Resources: 
-==========
-Community Documentation: https://docs.neoforged.net/  
-NeoForged Discord: https://discord.neoforged.net/
+所有数值均可通过 **`config/morecreateburnerswithemberburner-common.toml`** 调整，**修改后无需重启游戏，保存即生效**：
+
+| 配置项 | 默认值 | 说明 |
+|---|---|---|
+| `[ember_burner] max_capacity` | 6000.0 | 余烬能量最大容量 |
+| `ember_cost` | 1.0 | 每 tick 消耗的余烬量 |
+| `heating_rate` | 1.5 | 消耗余烬时每秒获得的热量 |
+| `cooling_rate` | 1.0 | 余烬耗尽时每秒流失的热量 |
+| `rate_multiplier` | 2.0 | 相邻风箱时加热/冷却倍率 |
+| `max_heat` | 300.0 | 无风箱时的最高热量 |
+| `max_heat_1` | 400.0 | 相邻风箱时的最高热量 |
+| `max_heat_2` | 340.0 | 隔一格风箱时的最高热量 |
+
+## 依赖模组
+
+| 模组 | 版本 | 类型 |
+|---|---|---|
+| NeoForge | 21.1.244+（MC 1.21.1） | 必需 |
+| Create 机械动力 | 6.0.10+ | 必需 |
+| More Burners | 1.21.1-0.3.6+ | 必需 |
+| Embers Re-Ignited | 1.21.1-1.5.7+ | 必需 |
+
+## 获取方式
+
+目前余烬燃烧室可在创造模式物品栏的 **More Burners** 标签页中找到（与 More Burners 的其他燃烧室放在一起）。合成配方（锻造/余烬相关）正在开发中，将在后续版本补充。
+
+## 从源码构建
+
+```bash
+# 1. 将上述依赖模组的 jar 放入项目根目录的 libs/ 文件夹
+#    （create / flywheel / ponder / moreburners / embers-reignited，该目录已被 git 忽略）
+# 2. 构建
+./gradlew build
+# 产物位于 build/libs/ 下
+```
+
+开发环境运行：
+
+```bash
+./gradlew runClient
+```
+
+## 许可证与致谢
+
+- 本模组以 **MIT** 许可发布；
+- 基于 **More Burners**（MIT，作者 DragonEgg）的燃烧室框架开发，并复用其方块模型与贴图资源，感谢原作者；
+- 使用 **Create 机械动力**（MIT）的热源 API 与 **Embers Re-Ignited**（MIT）的余烬能量 API。
