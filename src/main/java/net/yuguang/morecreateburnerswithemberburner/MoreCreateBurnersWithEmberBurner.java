@@ -2,6 +2,8 @@ package net.yuguang.morecreateburnerswithemberburner;
 
 import com.rekindled.embers.api.capabilities.EmbersCapabilities;
 import com.rekindled.embers.datagen.EmbersSounds;
+import com.simibubi.create.api.boiler.BoilerHeater;
+import com.simibubi.create.content.processing.burner.BlazeBurnerBlock;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
@@ -12,6 +14,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
+import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.registries.DeferredBlock;
@@ -72,6 +75,9 @@ public class MoreCreateBurnersWithEmberBurner {
 
         // Expose the ember capability of the Ember Burner block entity
         modEventBus.addListener(MoreCreateBurnersWithEmberBurner::registerCapabilities);
+
+        // Register the ember burner as a Create boiler heat source
+        modEventBus.addListener(MoreCreateBurnersWithEmberBurner::commonSetup);
     }
 
     // Add the ember burner item to the MoreBurners creative tab
@@ -84,5 +90,15 @@ public class MoreCreateBurnersWithEmberBurner {
     private static void registerCapabilities(RegisterCapabilitiesEvent event) {
         event.registerBlockEntity(EmbersCapabilities.EMBER_BLOCK_CAPABILITY, EMBER_BURNER_ENTITY.get(),
                 (be, side) -> be.capability);
+    }
+
+    private static void commonSetup(FMLCommonSetupEvent event) {
+        BoilerHeater.REGISTRY.register(EMBER_BURNER.get(), (level, pos, state) ->
+                switch (state.getValue(BlazeBurnerBlock.HEAT_LEVEL)) {
+                    case NONE -> -1f;
+                    case SMOULDERING -> 0f;
+                    case FADING, KINDLED -> 1f;
+                    case SEETHING -> 2f;
+                });
     }
 }
