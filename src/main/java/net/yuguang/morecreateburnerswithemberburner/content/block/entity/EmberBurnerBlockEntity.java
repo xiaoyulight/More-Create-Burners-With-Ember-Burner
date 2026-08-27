@@ -38,8 +38,6 @@ import java.util.Random;
 
 public class EmberBurnerBlockEntity extends net.dragonegg.moreburners.content.block.entity.BaseBurnerBlockEntity implements IExtraDialInformation {
 
-    public static final List<? extends String> BLOCK_COVERED = ClientConfig.EMBER_BURNER_BLOCK_COVERED.get();
-
     protected static Random random = new Random();
 
     public IEmberCapability capability = new DefaultEmberCapability() {
@@ -214,6 +212,7 @@ public class EmberBurnerBlockEntity extends net.dragonegg.moreburners.content.bl
     }
 
     public static boolean isCovered(Block block) {
+        List<? extends String> BLOCK_COVERED = ClientConfig.EMBER_BURNER_BLOCK_COVERED.get();
         Iterator var1 = ((List)BLOCK_COVERED).iterator();
         String pass;
         String[] ids = block.getDescriptionId().split("\\.");
